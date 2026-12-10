@@ -42,11 +42,13 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         _bands = [Band0, Band1, Band2, Band3, Band4];
+        BuildEarbudsControls();
 
         _tiles.Add(new("headset", "Logitech PRO X 2", "IconHeadset", HeadsetPane, HeadsetUpdateButton, HeadsetUpdateResult));
         _tiles.Add(new("dualsense", "DualSense", "IconGamepad", PadPane, PadUpdateButton, PadUpdateResult));
         _tiles.Add(new("keyboard", "ROCCAT Vulcan II", "IconKeyboard", KeyboardPane, KeyboardUpdateButton, KeyboardUpdateResult));
         _tiles.Add(new("mouse", "Aerox 5 Wireless", "IconMouse", MousePane, MouseUpdateButton, MouseUpdateResult));
+        _tiles.Add(new("earbuds", "EarFun Air Pro 4+", "IconEarbuds", BudsPane, BudsUpdateButton, BudsUpdateResult));
         foreach (var t in _tiles) BuildTile(t);
         DeviceList.SelectionChanged += (_, _) => ShowSelectedPane();
         DeviceList.SelectedIndex = int.TryParse(Environment.GetEnvironmentVariable("PERIHUB_START_TILE"), out var startTile) && startTile < _tiles.Count ? startTile : 0;
@@ -390,6 +392,18 @@ public partial class MainWindow : Window
                     case "mouse":
                         MouseStatus.Text = text; MouseBattery.Value = battery ?? 0;
                         break;
+                    case "earbuds":
+                    {
+                        BudsStatus.Text = text;
+                        var binfo = d.GetProperty("info");
+                        foreach (var (bar, key) in new[] { (BudsLeft, "left"), (BudsRight, "right"), (BudsCase, "case") })
+                            bar.Value = binfo.TryGetProperty(key, out var lv) && int.TryParse(lv.GetString(), out var pct) ? pct : 0;
+                        BudsInfo.Text = connected ? (binfo.TryGetProperty("codec", out var codec) ? $"Audio-Modus: {codec.GetString()}" : "") + _budsFirmware : "";
+                        BudsControls.IsEnabled = connected;
+                        if (!connected) _budsLoaded = false;
+                        else if (!_budsLoaded && !_budsLoadBusy) _ = LoadEarbudsAsync();
+                        break;
+                    }
                     case "dualsense":
                         PadStatus.Text = text; PadBattery.Value = battery ?? 0;
                         var info = d.GetProperty("info");

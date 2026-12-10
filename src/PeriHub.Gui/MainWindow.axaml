@@ -8,6 +8,7 @@
     <StreamGeometry x:Key="IconHeadset">M4 14 V12 A8 8 0 0 1 20 12 V14 M4 14 h3 v6 h-2 a1 1 0 0 1 -1 -1 z M20 14 h-3 v6 h2 a1 1 0 0 0 1 -1 z</StreamGeometry>
     <StreamGeometry x:Key="IconGamepad">M7 8 h10 a4 4 0 0 1 4 4 v2 a3 3 0 0 1 -5.2 2 l-1.3 -1.5 h-4.9 l-1.3 1.5 a3 3 0 0 1 -5.2 -2 v-2 a4 4 0 0 1 4 -4 z M8 10.5 v3 M6.5 12 h3 M15.5 11 h.01 M17.5 13 h.01</StreamGeometry>
     <StreamGeometry x:Key="IconKeyboard">M3 7 h18 a1 1 0 0 1 1 1 v8 a1 1 0 0 1 -1 1 h-18 a1 1 0 0 1 -1 -1 v-8 a1 1 0 0 1 1 -1 z M6 10 h.01 M10 10 h.01 M14 10 h.01 M18 10 h.01 M7.5 13.5 h9</StreamGeometry>
+    <StreamGeometry x:Key="IconEarbuds">M8 4 a3 3 0 0 1 3 3 v9 a2 2 0 0 1 -4 0 v-1 a3 3 0 0 1 -2 -3 v-5 a3 3 0 0 1 3 -3 z M16 4 a3 3 0 0 0 -3 3 v9 a2 2 0 0 0 4 0 v-1 a3 3 0 0 0 2 -3 v-5 a3 3 0 0 0 -3 -3 z</StreamGeometry>
     <StreamGeometry x:Key="IconMouse">M12 3 a6 6 0 0 1 6 6 v6 a6 6 0 0 1 -12 0 v-6 a6 6 0 0 1 6 -6 z M12 3 v6</StreamGeometry>
   </Window.Resources>
 
@@ -119,6 +120,32 @@
           <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="12" Margin="20,8,20,16">
             <TextBlock x:Name="KeyboardUpdateResult" VerticalAlignment="Center" FontSize="12" Opacity="0.8" MaxWidth="360" TextWrapping="Wrap"/>
             <Button x:Name="KeyboardUpdateButton" Content="Nach Updates suchen"/>
+          </StackPanel>
+        </Grid>
+
+        <!-- Earbuds -->
+        <Grid x:Name="BudsPane" RowDefinitions="*,Auto" IsVisible="False">
+          <Path Grid.RowSpan="2" Data="{StaticResource IconEarbuds}" Stroke="Gray" StrokeThickness="2.5" StrokeLineCap="Round" StrokeJoin="Round"
+                Stretch="Uniform" Width="300" Height="300" Opacity="0.07" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,24,64" IsHitTestVisible="False"/>
+          <ScrollViewer Grid.Row="0">
+            <StackPanel x:Name="BudsContent" Margin="20,12,20,12" Spacing="12">
+              <TextBlock Text="EarFun Air Pro 4+" FontSize="22" FontWeight="SemiBold"/>
+              <TextBlock x:Name="BudsStatus" Opacity="0.7"/>
+              <Grid ColumnDefinitions="Auto,*,Auto,*,Auto,*" MaxWidth="520" HorizontalAlignment="Left" Width="520">
+                <TextBlock Grid.Column="0" Text="Links" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                <ProgressBar x:Name="BudsLeft" Grid.Column="1" MinWidth="0" Minimum="0" Maximum="100" Height="8" Margin="0,0,14,0"/>
+                <TextBlock Grid.Column="2" Text="Rechts" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                <ProgressBar x:Name="BudsRight" Grid.Column="3" MinWidth="0" Minimum="0" Maximum="100" Height="8" Margin="0,0,14,0"/>
+                <TextBlock Grid.Column="4" Text="Case" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                <ProgressBar x:Name="BudsCase" Grid.Column="5" MinWidth="0" Minimum="0" Maximum="100" Height="8"/>
+              </Grid>
+              <TextBlock x:Name="BudsInfo" Opacity="0.8"/>
+              <StackPanel x:Name="BudsControls" Spacing="12"/>
+            </StackPanel>
+          </ScrollViewer>
+          <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="12" Margin="20,8,20,16">
+            <TextBlock x:Name="BudsUpdateResult" VerticalAlignment="Center" FontSize="12" Opacity="0.8" MaxWidth="360" TextWrapping="Wrap"/>
+            <Button x:Name="BudsUpdateButton" Content="Nach Updates suchen"/>
           </StackPanel>
         </Grid>
 

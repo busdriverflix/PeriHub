@@ -95,6 +95,24 @@ public sealed class IpcServer(DeviceManager devices, UpdateChecker updates, Sett
                 settings.UpdateSurround(_ => new(enable, swap)); // saved only after it worked
                 return new(true);
             }
+            case "earbuds.get":
+            {
+                var state = await devices.Earbuds.ReadStateAsync(ct);
+                state["eq"] = settings.Earbuds.Eq;
+                state["eqPreset"] = settings.Earbuds.Preset;
+                return new(true, Data: state);
+            }
+            case "earbuds.set":
+                await devices.Earbuds.SetAsync(a["key"], int.Parse(a["value"], System.Globalization.CultureInfo.InvariantCulture), ct);
+                return new(true);
+            case "earbuds.eq":
+            {
+                var values = a["bands"].Split(',').Select(v => double.Parse(v, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+                await devices.Earbuds.SetEqualizerAsync(values, ct);
+                a.TryGetValue("preset", out var preset);
+                settings.UpdateEarbuds(_ => new(values, preset)); // the earbuds cannot report their EQ back, so remember it
+                return new(true);
+            }
             case "mouse.get":
                 return new(true, Data: settings.Mouse);
             case "mouse.lights":

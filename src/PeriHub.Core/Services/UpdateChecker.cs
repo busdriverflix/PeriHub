@@ -12,6 +12,7 @@ public sealed class UpdateChecker(DeviceManager devices, ControllerFirmwareCheck
         ["dualsense"] = ["dualsense", "wireless controller", "sony"],
         ["keyboard"] = ["vulcan", "roccat"],
         ["mouse"] = ["aerox", "steelseries"],
+        ["earbuds"] = ["earfun"],
     };
 
     public async Task<Dictionary<string, object?>> CheckAsync(string? device, CancellationToken ct)
